@@ -53,18 +53,30 @@ public class Main {
                 System.out.println();
             }
 
-            //check the winner once, after the whole board
-            if (board[0][0] == currentPlayer && board[0][1] == currentPlayer && board[0][2] == currentPlayer) {
+            boolean won = false;
+
+            // the row of the last move
+            if (board[PlayerRow][0] == currentPlayer && board[PlayerRow][1] == currentPlayer && board[PlayerRow][2] == currentPlayer){
+                won = true;
+            }
+
+            if (won) {
                 System.out.println("Player " + currentPlayer + " won!");
                 break;
             }
 
-            //change the player last
+            if (won) {
+                System.out.println("Player " + currentPlayer + " won!");
+                break;
+            }
+
+            // change the player last
             if (currentPlayer == 'X') {
                 currentPlayer = 'O';
             } else {
                 currentPlayer = 'X';
             }
-        }
+
+        } // end while loop
     }
 }
