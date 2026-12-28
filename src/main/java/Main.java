@@ -9,8 +9,8 @@ public class Main {
         char currentPlayer = 'X';
 
 
-        System.out.println( greetings );
-        System.out.println("First move is:" + " " + currentPlayer  );
+        System.out.println(greetings);
+        System.out.println("First move is:" + " " + currentPlayer);
 
         char[][] board = new char[3][3]; // create my board
 
@@ -20,12 +20,23 @@ public class Main {
             }
         }
 
-        System.out.println( "What is row number (1-3):");
+        while (true){
+        System.out.println("What is row number (1-3):");
         int PlayerRow = scanner.nextInt() - 1;
+            if (PlayerRow > 2 || PlayerRow < 0 ){
+                System.out.println("Try number from 1 to 3!");
+            continue; }
 
-        System.out.println( "What is col number (1-3):");
+        System.out.println("What is col number (1-3):");
         int PlayerCol = scanner.nextInt() - 1;
+            if (PlayerCol > 2 || PlayerCol <0 ){
+                System.out.println("Try number from (1-3):");
+            continue;}
 
+            if (board[PlayerRow][PlayerCol] != '.') {
+                System.out.println("This cell is taken");
+                continue;
+            }
         board[PlayerRow][PlayerCol] = currentPlayer;
 
         for (int row = 0; row < 3; row++) {
@@ -35,5 +46,6 @@ public class Main {
             System.out.println();
         }
 
+        }
     }
 }
