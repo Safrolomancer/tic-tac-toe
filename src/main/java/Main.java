@@ -80,6 +80,22 @@ public class Main {
                 break;
             }
 
+            // draw
+            boolean hasEmptyCell = false;
+
+            for (int row = 0; row < 3; row++) {
+                for (int col = 0; col < 3; col++) {
+                    if (board[row][col] == '.') {
+                        hasEmptyCell = true;
+                    }
+                }
+            }
+
+            if (!hasEmptyCell) {
+                System.out.println("Draw!");
+                break;
+            }
+
             // change the player last
             if (currentPlayer == 'X') {
                 currentPlayer = 'O';
