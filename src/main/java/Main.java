@@ -56,7 +56,22 @@ public class Main {
             boolean won = false;
 
             // the row of the last move
-            if (board[PlayerRow][0] == currentPlayer && board[PlayerRow][1] == currentPlayer && board[PlayerRow][2] == currentPlayer){
+            if (board[PlayerRow][0] == currentPlayer && board[PlayerRow][1] == currentPlayer && board[PlayerRow][2] == currentPlayer) {
+                won = true;
+            }
+
+            // the column of the last move
+            if (board[0][PlayerCol] == currentPlayer && board[1][PlayerCol] == currentPlayer && board[2][PlayerCol] == currentPlayer) {
+                won = true;
+            }
+
+            // diagonal from top left to bottom right
+            if (board[0][0] == currentPlayer && board[1][1] == currentPlayer && board[2][2] == currentPlayer) {
+                won = true;
+            }
+
+            // diagonal from top right to bottom left
+            if (board[0][2] == currentPlayer && board[1][1] == currentPlayer && board[2][0] == currentPlayer) {
                 won = true;
             }
 
@@ -64,7 +79,6 @@ public class Main {
                 System.out.println("Player " + currentPlayer + " won!");
                 break;
             }
-
 
             // change the player last
             if (currentPlayer == 'X') {
