@@ -1,4 +1,7 @@
+import java.util.Scanner;
+
 public class Main {
+    static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
 
@@ -17,7 +20,13 @@ public class Main {
             }
         }
 
-    board[1][1] = currentPlayer;
+        System.out.println( "What is row number (1-3):");
+        int PlayerRow = scanner.nextInt() - 1;
+
+        System.out.println( "What is col number (1-3):");
+        int PlayerCol = scanner.nextInt() - 1;
+
+        board[PlayerRow][PlayerCol] = currentPlayer;
 
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
