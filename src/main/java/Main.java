@@ -65,10 +65,6 @@ public class Main {
                 break;
             }
 
-            if (won) {
-                System.out.println("Player " + currentPlayer + " won!");
-                break;
-            }
 
             // change the player last
             if (currentPlayer == 'X') {
